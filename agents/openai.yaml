@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exam Cram Helper"
+  short_description: "把零散课程资料整理成可核对、能直接背的考前学习包"
+  default_prompt: "请用 $exam-cram-helper 带我开始复习，告诉我资料放哪里，只问缺少的选择题，生成前让我选配套文档。"

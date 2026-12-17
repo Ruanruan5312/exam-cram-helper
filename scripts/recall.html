@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>闭卷回忆 · 复习卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#172e34;font:16px/1.7 system-ui}
+main{margin:6vh auto;max-width:770px;padding:0 18px}header,footer,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}header strong{font-size:20px}small,#status{color:#486265}
+progress{width:100%;height:7px;accent-color:#167465}
+article{background:white;border:1px solid #deded6;padding:clamp(18px,5vw,44px);border-radius:16px;margin:24px 0}
+h1{font-size:clamp(21px,4vw,29px);line-height:1.45}#tag{color:#97612a;font-weight:600}
+#ans{white-space:pre-wrap;padding:18px;background:#eef6f2;border-radius:9px;margin:18px 0}
+button{cursor:pointer;font:inherit;border-radius:9px;border:1px solid #bccbc7;background:#fff;color:#124843;padding:9px 14px}
+button:hover,button:focus-visible{outline:2px solid #549d89}#show,button[aria-pressed=true]{background:#116353;color:white}
+#show{width:100%}footer{margin:15px 0}footer button{flex:1;white-space:nowrap}
+#status{margin-top:18px;font-size:14px}#source{display:block;overflow-wrap:anywhere}
+</style><main>
+<header><strong>闭卷回忆</strong><span id="count"></span></header><progress id="bar"></progress>
+<article><div id="tag"></div><h1 id="q"></h1>
+<button id="show">先想一遍，再看答案</button>
+<section id="answer" hidden><div id="ans"></div><small id="source"></small><footer id="ratings"></footer></section>
+</article>
+<nav><button id="prev">上一题</button><button id="next">下一题</button><button id="wrong">只练薄弱题</button><button id="save">导出自测记录</button></nav>
+<p id="status" aria-live="polite"></p>
+<small>本页断网可用。换设备前请导出记录，交给助手生成下一轮复习清单。</small></main>
+<script>
+const cards=__CARDS__, $=id=>document.getElementById(id), labels=['不会','不完整','会但慢','熟练'];
+let pos=0, list=cards, state={}, persistent=true;
+for(const c of cards){
+ try{let v=localStorage.getItem('recall:'+c.key); if(['0','1','2','3'].includes(v)) state[c.key]=Number(v)}
+ catch(e){persistent=false}
+}
+function draw(){
+ const c=list[pos], n=Object.keys(state).length;
+ $('count').textContent='已测 '+n+' / '+cards.length+'　·　熟练 '+Object.values(state).filter(v=>v===3).length;
+ $('bar').max=cards.length;$('bar').value=n;
+ $('tag').textContent=c.id+'　'+c.rank+'　·　'+(labels[state[c.key]]||'未测');
+ $('q').textContent=c.question;$('ans').textContent=c.answer;$('source').textContent='来源　'+c.source;
+ $('show').hidden=false;$('answer').hidden=true;
+ $('wrong').textContent=list===cards?'只练薄弱题':'回到全部';
+ $('status').textContent=persistent?'评分仅保存在当前浏览器。':'浏览器禁止本地保存，请在关闭页面前导出。';
+}
+function move(n){pos=(pos+n+list.length)%list.length;draw()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('show').onclick=()=>{$('show').hidden=true;$('answer').hidden=false};
+labels.forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;$('ratings').append(b);
+ b.onclick=()=>{
+ const c=list[pos];state[c.key]=i;
+ try{localStorage.setItem('recall:'+c.key,String(i))}catch(e){persistent=false}
+ if(list!==cards && i===3){
+ list=list.filter(x=>x.key!==c.key);
+ if(!list.length){list=cards;pos=0;draw();$('status').textContent='本轮薄弱题已全部自评熟练。';return}
+ pos%=list.length;draw()
+ }else move(1)
+ };
+});
+$('wrong').onclick=()=>{
+ if(list===cards){
+ const weak=cards.filter(c=>state[c.key]<3).sort((a,b)=>state[a.key]-state[b.key]);
+ if(!weak.length){$('status').textContent='还没有记录薄弱题。请先看答案并自评。';return}
+ list=weak
+ }else list=cards;
+ pos=0;draw()
+};
+$('save').onclick=()=>{
+ if(!Object.keys(state).length){$('status').textContent='请先给至少一道题评分。';return}
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ link.download='自测记录.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+draw()
+</script></html>

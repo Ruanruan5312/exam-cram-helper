@@ -1,0 +1,23 @@
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Credentials and machine-local configuration
+.env
+.env.*
+*.key
+*.pem
+
+# Generated study material and local workspaces
+output/
+outputs/
+work/
+tmp/
+*.log
+*.zip
+
+# Archived pre-rebuild implementation is kept locally, not shipped at runtime
+history/
+

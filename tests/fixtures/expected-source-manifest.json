@@ -1,0 +1,31 @@
+{
+  "root_label": "materials",
+  "sources": [
+    {
+      "source_id": "S001",
+      "relative_path": "01-current-scope.md",
+      "extension": ".md",
+      "supported_candidate": true,
+      "size_bytes": 181,
+      "sha256": "9c96cf34e0d2869cca81946b95c20305c6e13f3cdd7898494be318230bf4dc69",
+      "status": "pending",
+      "source_type": "unknown",
+      "course_relation": "unknown",
+      "coverage": null,
+      "quality": null
+    },
+    {
+      "source_id": "S002",
+      "relative_path": "02-chapter-notes.md",
+      "extension": ".md",
+      "supported_candidate": true,
+      "size_bytes": 355,
+      "sha256": "24b0a70fbb77d570205644301e3015a7ca2671d656c11f444980bb5b3e7f1e98",
+      "status": "pending",
+      "source_type": "unknown",
+      "course_relation": "unknown",
+      "coverage": null,
+      "quality": null
+    }
+  ]
+}
