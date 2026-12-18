@@ -12,11 +12,14 @@ def substantive(value):
     return bool(clean and not PLACEHOLDER.fullmatch(clean))
 
 
-def records(work, key):
+def records(work, key, review=False):
     """One line per point. Re-read old free-form notes before accepting them."""
-    note = work / (key + ".md")
+    note = work / (key + (".review.md" if review else ".md"))
     try:
         raw = (work / (key + ".txt")).read_text(encoding="utf-8-sig")
+        visual = work / (key + ".visual.txt")
+        if visual.exists():
+            raw += "\n" + visual.read_text(encoding="utf-8-sig")
         text = note.read_text(encoding="utf-8-sig") if note.exists() else ""
     except (OSError, UnicodeError):
         return "", [], ["缺失或无法读取，重新扫描"]
@@ -60,7 +63,7 @@ def excerpt(raw, sid, loc):
     return part[start:start+220].replace("\n", " ")
 
 
-def audit(work, data, pack, save, index_only=False):
+def audit(work, data, pack, save, index_only=False, review=False):
     heads = list(ITEM.finditer(pack))
     sources = {}
     for i, match in enumerate(heads):
@@ -71,16 +74,37 @@ def audit(work, data, pack, save, index_only=False):
     gaps = list(data.get("transcript_warnings", []))
     ledger, signals = [], []
     missing = set()
-    for row in data["sources"]:
+    reviewed_rows = []
+    for original in data["sources"]:
+        row = original.copy()
+        reviewed_rows.append(row)
         sid = row["source_id"]
         if "duplicate_of" in row:
             continue
         if not row["chunks"]:
             gaps.append(f"{sid} 无法读取 {row['relative_path']}")
+        if review:
+            checked = set()
+            for key in row["chunks"]:
+                visual = work / (key + ".visual.txt")
+                if visual.exists():
+                    for line in visual.read_text(encoding="utf-8-sig").splitlines():
+                        m = re.fullmatch(r"\[" + sid + r" ((?:slide|p)\d+)\+0\]\s+(.+)", line)
+                        if m and substantive(m[2]):
+                            checked.add(m[1])
+            row["issues"] = [x for x in row["issues"] if not (
+                x.split(" ")[0] in checked and x.endswith((" check visual content", " image content not checked (--no-ocr)")))]
         for issue in row["issues"]:
             gaps.append(f"{sid} 待核 {issue}")
         for key in row["chunks"]:
             raw, entries, errors = records(work, key)
+            if review:
+                _, second, problems = records(work, key, review=True)
+                if problems or second == entries:
+                    missing.add(key)
+                    gaps.append(f"{key} 缺少独立复核或复核无效：{'，'.join(problems[:3])}")
+                else:
+                    entries.extend(second)
             if errors:
                 missing.add(key)
                 gaps.append(f"{key} {'；'.join(errors[:3])} | {raw[:150]}")
@@ -115,7 +139,7 @@ def audit(work, data, pack, save, index_only=False):
                     gaps.append(f"{qid} 对 {sid} 的引用没有当前分片记录，请回查原题和现有来源")
     if not heads and not index_only:
         gaps.append("白皮书没有题目")
-    labels = Counter(status(r,missing) for r in data["sources"])
+    labels = Counter(status(r,missing) for r in reviewed_rows)
     summary = " · ".join(f"{s} {labels[s]}" for s in ("已处理","部分处理","未处理","重复","无法读取"))
     save(work / "chapters.md", "\n".join(" | ".join(x) for x in sorted(ledger)))
     save(work / "signals.md", "\n".join(signals))

@@ -202,6 +202,7 @@ def main():
     p.add_argument("--root", type=Path)
     p.add_argument("--limit", type=int, default=8000)
     p.add_argument("--no-ocr", action="store_true")
+    p.add_argument("--review", action="store_true", help="require independent per-chunk review at audit")
     a = p.parse_args()
     work = a.work.resolve()
     index = work / "manifest.json"
@@ -251,7 +252,7 @@ def main():
     if a.action == "audit":
         if not a.pack:
             p.error("audit requires --pack PACK.md")
-        gaps = audit(work, data, a.pack.read_text(encoding="utf-8-sig"), save)
+        gaps = audit(work, data, a.pack.read_text(encoding="utf-8-sig"), save, review=a.review)
         print("gaps", len(gaps), "see audit.md, chapters.md and signals.md")
         raise SystemExit(1 if gaps else 0)
     print("transcripts", sum(len(r.get("transcripts", [])) for r in rows), "text_chars", sum(r.get("chars", 0) for r in rows),

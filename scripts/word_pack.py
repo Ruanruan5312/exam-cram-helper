@@ -11,13 +11,14 @@ def render(src, dest, blank=False, label=None):
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
-    section.left_margin = section.right_margin = Mm(22)
-    section.top_margin = section.bottom_margin = Mm(20)
+    section.left_margin = section.right_margin = Mm(17)
+    section.top_margin = section.bottom_margin = Mm(17)
     style = doc.styles["Normal"]
     style.font.name = "Microsoft YaHei"
     style._element.rPr.rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
     style.font.size = Pt(11)
-    style.paragraph_format.line_spacing = 1.35
+    style.paragraph_format.line_spacing = 1.18
+    style.paragraph_format.space_after = Pt(2)
     section.footer.paragraphs[0].text = label or ("默写自测卷" if blank else "背诵白皮书")
     lines = src.read_text(encoding="utf-8-sig").splitlines()
     lines = [line.strip() for line in lines if line.strip()]
@@ -46,7 +47,7 @@ def render(src, dest, blank=False, label=None):
         p.paragraph_format.keep_together = True
         if item or heading:
             p.paragraph_format.keep_with_next = True
-            p.paragraph_format.space_before = Pt(12)
+            p.paragraph_format.space_before = Pt(7)
         if item:
             priorities = {"Must":("必背","C00000"), "High":("重点","B54708"),
                           "Recognize":("眼熟","2469A3"), "Defer":("选背","666666")}
@@ -63,7 +64,9 @@ def render(src, dest, blank=False, label=None):
                         tagrun.font.size = Pt(9)
                         tagrun.font.color.rgb = RGBColor.from_string("7030A0")
                         lines[i+1] = ""
-                line = match[3] + "  " + match[1]
+                title = re.sub(r"^【(?:必背|重点|眼熟|选背)】\s*", "", match[3])
+                line = f"  {int(match[1][2:]):02}  {title}"
+        line = line.removeprefix("背诵答案：")
         for part in re.split(r"(\*\*.*?\*\*)", line.lstrip("# ")):
             run = p.add_run(part.strip("*"))
             run.bold = heading or item or part.startswith("**")

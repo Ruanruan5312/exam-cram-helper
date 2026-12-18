@@ -34,32 +34,32 @@ def render(data, dest, fmt):
         from reportlab.platypus import SimpleDocTemplate, Paragraph, KeepTogether, Table, TableStyle, Spacer
         from reportlab.lib import colors
         pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
-        def line(text, size=12, color="#193951", gap=5):
+        def line(text, size=10.5, color="#193951", gap=5):
             style = ParagraphStyle("line", fontName="STSong-Light", wordWrap="CJK",
-                                   fontSize=size, leading=size*1.55, textColor=color, spaceAfter=gap)
+                                   fontSize=size, leading=size*1.32, textColor=color, spaceAfter=gap)
             return Paragraph(escape(text),style)
-        def band(text, fill, size=12, fg="#193951"):
+        def band(text, fill, size=10.5, fg="#193951"):
             cell = Table([[line(text,size,fg,0)]], colWidths=[480])
             cell.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,-1),colors.HexColor(fill)),
                                       ("LEFTPADDING",(0,0),(-1,-1),12),
-                                      ("TOPPADDING",(0,0),(-1,-1),6),
-                                      ("BOTTOMPADDING",(0,0),(-1,-1),6)]))
+                                      ("TOPPADDING",(0,0),(-1,-1),3),
+                                      ("BOTTOMPADDING",(0,0),(-1,-1),3)]))
             return cell
-        story = [line(title,21), band(root,"#193951",14,"#FFFFFF"),Spacer(1,16)]
+        story = [line(title,21), band(root,"#193951",14,"#FFFFFF"),Spacer(1,8)]
         for i,b in enumerate(branches,1):
             color, bg = [("#106357","#E5F4EF"),("#24538A","#E8F1FD"),("#874827","#F9EFE3")][(i-1)%3]
-            group = [band(f"{i:02}  {b['name']}",color,14,"#FFFFFF")]
+            group = [band(f"{i:02}  {b['name']}",color,12,"#FFFFFF")]
             for n, step in enumerate(b["steps"],1):
                 if n > 1 and b.get("relation") in ("sequence","cause"):
-                    group.append(line("    ↓",12,color,0))
+                    step = "↓  " + step
                 if b.get("relation") not in ("sequence","cause"):
                     group.append(Spacer(1,3))
                     step = "·  " + step
                 group.append(band(step,bg))
-            group.append(line(b["source"],10,"#535171",17))
+            group.append(line(b["source"],9,"#535171",8))
             story.append(KeepTogether(group))
         SimpleDocTemplate(str(base.with_suffix(".pdf")), pagesize=A4, title=title,
-                          topMargin=45,bottomMargin=45,leftMargin=48,rightMargin=48).build(story)
+                          topMargin=30,bottomMargin=30,leftMargin=48,rightMargin=48).build(story)
 
 
 if __name__ == "__main__":
