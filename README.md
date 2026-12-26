@@ -72,7 +72,7 @@
 【必背】〔作业·第3题〕1. 提高氮肥利用率有哪些措施？
 ① 合理确定施氮量。② 根据需肥规律分期施用。③ 深施覆土，减少氨挥发。
 
-名词解释给能直接抄写的定义，加粗关键词。判断题给正误和简短纠错。选择、填空突出易混项或关键词。简答、论述直接列得分点，必要时用一句话展开。不要额外堆解释、口诀或其他问法。
+默认给一份简单好背、考场能直接写的速背版。名词解释尽量一句话说清是什么、关键特征或作用。问种类就列名称，问流程就用箭头，简答题每个得分点用一句短话，尽量句式一致。问原因、原理或应用时，写清必要的因果或做法。保留专业术语、关键条件、否定词和必要数字。交付前逐题读一遍，删掉不影响得分的背景、重复和举例，题目要求的例子要留。不要压成只能提醒自己、写上去却答不全的关键词。 判断题给正误和简短纠错，选择和填空突出易混项。
 
 ② 默写自测卷。与白皮书题号、顺序和题干一致，隐藏答案和提示，留足书写空间。
 ③ 知识框架图。用一个核心问题串起主要章节，区分因果、过程和并列关系，标对应题号。打印版优先一页 A4，检查留白和裁切，过密则按主题拆页。
@@ -84,7 +84,11 @@
 
 ## 完整版下载与使用
 
-[下载完整 Skill ZIP](https://github.com/Ruanruan5312/exam-cram-helper/releases/download/v2.6.3-beta/exam-cram-helper-2.6.3-beta.zip) · [下载轻量版 TXT](https://github.com/Ruanruan5312/exam-cram-helper/releases/download/v2.6.3-beta/LITE.txt)
+[下载完整 Skill ZIP](https://github.com/Ruanruan5312/exam-cram-helper/releases/download/v2.6.4-beta/exam-cram-helper-2.6.4-beta.zip) · [下载轻量版 TXT](https://github.com/Ruanruan5312/exam-cram-helper/releases/download/v2.6.4-beta/LITE.txt)
+
+### 2.6.4 Beta
+
+两版默认生成速背答案，保留得分点，精简解释与例子。
 
 ### 2.6.3 Beta
 

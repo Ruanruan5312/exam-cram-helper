@@ -1,5 +1,9 @@
 # Designing answers that are easier to remember
 
+默认给一份简单好背、考场能直接写的速背版。名词解释尽量一句话说清是什么、关键特征或作用。问种类就列名称，问流程就用箭头，简答题每个得分点用一句短话，尽量句式一致。问原因、原理或应用时，写清必要的因果或做法。保留专业术语、关键条件、否定词和必要数字。交付前逐题读一遍，删掉不影响得分的背景、重复和举例，题目要求的例子要留。不要压成只能提醒自己、写上去却答不全的关键词。
+
+示例：问“什么是轮作”，可答“在同一块地上，按一定顺序轮换种植不同作物的种植方式”。若问为何能减轻某些病害，再写“轮换非寄主作物，使病原缺少寄主，减少积累”。
+
 Write for retrieval under exam pressure. Keep scoring structure visible and do not force every topic into the same template.
 
 ## Definitions
