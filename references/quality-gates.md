@@ -26,6 +26,8 @@ Run these checks before delivery. If a check cannot be completed, say what remai
 
 ## Learnability
 
+- Judge by whether the student can recall and answer the actual question. Examples are optional. File formats constrain parsing, not the wording or length of an answer.
+
 - Answer length fits the question type and likely marks.
 - Short answers expose scoring points; essays expose reasoning; calculations expose units and checks.
 - Compression preserves qualifiers, conditions, numbers and contrasts.
